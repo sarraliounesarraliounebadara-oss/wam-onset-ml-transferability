@@ -24,7 +24,7 @@ periods=[P[2],P[4],P[3],P[5]]
 titles=['RCP4.5   2036–2065','RCP4.5   2071–2100','RCP8.5   2036–2065','RCP8.5   2071–2100']
 cmap=LinearSegmentedColormap.from_list('bi',['#94401c','#db8852','#f8f6f1','#76b9c9','#00506f'],N=500)
 mag=LinearSegmentedColormap.from_list('mag',['#f5f8f8','#8cc8c2','#005950'],N=500)
-# contributions SHAP signées : positif (date plus tardive) en brun, négatif en bleu, comme les barres de la figure 7
+# contributions SHAP signées : positif (date plus tardive) en brun, négatif en bleu, comme les barres de la figure 6
 shapmap=cmap.reversed()
 def label(ax,i,title):
     ax.set_title('('+string.ascii_lowercase[i]+')  '+title,loc='left',fontweight='medium')
