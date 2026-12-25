@@ -12,19 +12,21 @@ The study asks whether a statistical relationship between April–June circulati
 |---|---|
 | `essais_ml/` | Learning and transfer chain: scripts, inputs (`donnees/`) and results (`resultats/`) |
 | `essais_ml/resultats/` | All result tables of the article and of its Supporting Information (CSV), and the figures as drawn by the chain |
-| `calcul_final/indices/` | Scripts that compute the daily circulation indices from CORDEX-Africa output and from ERA5 |
+| `calcul_final/indices/` | Scripts that compute the daily circulation indices, the rainfall contrast and the onset dates from CORDEX-Africa output, and the ERA5 indices |
+| `calcul_final/moyennes_zones/` | Daily box means of the four regional models, 16 CSV files |
 | `calcul_final/tableaux_et_tests/` | Scripts of Tables S6b, S12, S13 and S14 |
 | `calcul_final/era5/` | ERA5 indices (CSV) |
 | `calcul_final/chemins.py` | The only file that contains paths |
 | `figures/` | Figures numbered as in the article |
 
-Folder and script names are in French. `essais_ml` means learning experiments, `calcul_final` final calculation, `donnees` data, `resultats` results, `chemins` paths and `tableaux_et_tests` tables and tests.
+Folder and script names are in French. `essais_ml` means learning experiments, `calcul_final` final calculation, `moyennes_zones` box means, `donnees` data, `resultats` results, `chemins` paths and `tableaux_et_tests` tables and tests.
 
 ## Data
 
 Included:
 
 - the result tables, in CSV format (`essais_ml/resultats/`);
+- the daily box means from which the indices, the rainfall contrast and the onset dates of the four regional models are computed (`calcul_final/moyennes_zones/`);
 - the daily indices of the four regional models for the six experiments (`essais_ml/donnees/tables.zip`) and the April–June means of the indices (`essais_ml/annual_predictors_AMJ.csv`);
 - the standardised rainfall contrast of CHIRPS, ERA5 and the four regional models (`essais_ml/donnees/indices_finals.zip`), the rainfall-based onset dates of the models (`essais_ml/donnees/onset_brut.zip`) and the reference dates (`essais_ml/donnees/dates_reference.csv`);
 - the ERA5 indices (`calcul_final/era5/`).
@@ -33,7 +35,7 @@ Not included, because they belong to their providers:
 
 | Data | Source |
 |---|---|
-| CORDEX-Africa daily output (AFR-44) of CanRCM4, HIRHAM5, RACMO22T and RCA4 | Earth System Grid Federation |
+| CORDEX-Africa daily output (AFR-44) of CanRCM4, HIRHAM5, RACMO22T and RCA4, on the model grid | Earth System Grid Federation |
 | ERA5 monthly means and six-hourly meridional wind on pressure levels, 2-m temperature | Copernicus Climate Data Store, https://cds.climate.copernicus.eu |
 | CHIRPS version 2.0 daily rainfall | Climate Hazards Center, https://www.chc.ucsb.edu/data/chirps |
 
@@ -66,6 +68,28 @@ Python 3.13 and the packages of `requirements.txt`:
 python3 -m pip install -r requirements.txt
 ```
 
+## From the daily box means to the onset dates
+
+```bash
+python3 calcul_final/indices/construire_tables.py
+```
+
+This script starts from the 16 files of `calcul_final/moyennes_zones/`. It computes the seven daily indices, the standardised rainfall contrast and the onset dates of the four regional models, and compares them with the files read by the learning chain. The indices agree to 0.00002, the rainfall contrast to 0.0004, and the 616 onset dates are identical. With `--out <folder>`, it also writes the results in CSV format. It takes a few seconds and needs no other data.
+
+Each file covers one regional model and one experiment: `evaluation` and `historical` for 1989–2005, `rcp45` and `rcp85` for 2036–2065 and 2071–2100. Each row is a day. A column is named after a variable and a box, and gives the unweighted mean of the grid cells whose centres lie in the box:
+
+| Box | Limits | Variables |
+|---|---|---|
+| `sahel` | 10°W–10°E, 7.5°–20°N | `ua200`, `ua850`, `va850`, `pr` |
+| `guinee` | 10°W–10°E, 0°–7.5°N | `ua200`, `ua850`, `va850`, `ta850`, `tas`, `pr` |
+| `sahara` | 10°W–10°E, 20°–25°N | `ta850`, `tas` |
+| `tej` | 10°W–20°E, 5°–12°N | `ua200` |
+| `aej` | 20°W–20°E, 8°–15°N | `ua500`, `ua850` |
+
+Winds are in m s⁻¹, temperatures in K and precipitation (`pr`) in kg m⁻² s⁻¹. The last column, `AEW`, is the wave-activity index in m s⁻¹. It is computed at each grid cell before averaging over 5°–15°N, 10°W–10°E, and is empty on 29 February and at the ends of each period. The files were extracted from the CORDEX-Africa output with `extraire_indices_cordex.py`, then gathered with `construire_tables.py --rassembler <folder>`.
+
+The rainfall contrast of CHIRPS was computed with CDO. The commands are recorded in the `history` attribute of `chirps_std.nc` (`essais_ml/donnees/indices_finals.zip`).
+
 ## Running the learning chain
 
 From `essais_ml/`:
@@ -78,7 +102,7 @@ USE_CHECKPOINTS=1 WORKERS=2 bash reproduire.sh reprise
 WORKERS=2 bash reproduire.sh recalcul
 ```
 
-The results are written in the folder given as argument. The chain starts from the daily index tables of `donnees/tables.zip`. It does not read the CORDEX-Africa output.
+The results are written in the folder given as argument. The chain starts from the daily index tables of `donnees/tables.zip`. It does not read the CORDEX-Africa output or the box means.
 
 `ridge_penalite.py --out <folder>` writes Table S15.
 
@@ -93,7 +117,8 @@ TOLERANT=1 USE_CHECKPOINTS=1 WORKERS=2 bash reproduire.sh reprise
 | Script | Role | Needs |
 |---|---|---|
 | `indices/extraire_indices_cordex.py` | Daily box means of each CORDEX-Africa file, one file at a time | CORDEX-Africa output |
-| `indices/charger.py`, `indices/indices.py` | Daily indices from the box means (TEJ, U, V, S, AEJ, Gₜ), five-day running mean | Box means |
+| `indices/construire_tables.py` | Daily indices, rainfall contrast and onset dates of the four regional models, compared with the inputs of the learning chain | Repository only |
+| `indices/charger.py`, `indices/indices.py` | Functions used by `construire_tables.py`: reading of the box means, formulas of the indices, five-day running mean | |
 | `indices/era5_comparable.py` | ERA5 indices with the levels, weights, grid and boxes used for the models | ERA5 monthly means |
 | `indices/aew_era5.py` | ERA5 wave-activity index | ERA5 six-hourly meridional wind |
 | `tableaux_et_tests/moyenne_S6b.py` | Last column of Table S6b | Repository only |

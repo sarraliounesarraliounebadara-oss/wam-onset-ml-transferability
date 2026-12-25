@@ -14,6 +14,7 @@ ESSAIS = DEPOT / 'essais_ml'                       # learning chain, its inputs 
 RESULTATS = ESSAIS / 'resultats'                   # result tables (CSV) and figures
 ERA5_CSV = DEPOT / 'calcul_final' / 'era5'         # ERA5 indices (CSV)
 INDICES = DEPOT / 'calcul_final' / 'indices'
+MOYENNES = DEPOT / 'calcul_final' / 'moyennes_zones'   # daily box means of the four regional models (16 CSV)
 
 # ---- raw data, outside the repository
 DISQUE = Path(os.environ.get('WAM_ONSET_DISQUE', '/mnt/disque2'))
