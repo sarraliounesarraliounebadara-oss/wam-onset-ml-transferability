@@ -7,7 +7,6 @@ os.environ['OPENBLAS_NUM_THREADS']='1'
 from pathlib import Path
 from netcdf_indices import read_nc
 import numpy as np
-from calendar import isleap
 from datetime import datetime,timedelta
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -32,11 +31,6 @@ def yds(x,a):
     assert cal in ['standard','gregorian','proleptic_gregorian']
     dates=[d+timedelta(days=float(q)) for q in days]
     return np.array([s.year for s in dates]),np.array([s.timetuple().tm_yday for s in dates]),cal
-def from_may(x,year,doy,cal,yr):
-    """Days of one season, from 1 May, and the contrast on these days."""
-    first=121+int(cal not in ['365_day','noleap'] and isleap(int(yr)))
-    use=(year==yr)&(doy>=first)
-    return doy[use],x['pr_index'][use]
 def save(out,name,rows):
     with (out/(name+'.csv')).open('w',newline='',encoding='utf-8') as fp:
         w=csv.DictWriter(fp,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
@@ -61,8 +55,8 @@ def main(out):
     out.mkdir(exist_ok=True,parents=True)
     src=ROOT/'donnees'
     dates=[]
-    ref0=np.genfromtxt(src/'dates_reference.csv',delimiter=',',skip_header=1)
-    obs={k:{int(r[0]):r[j] for r in ref0 if np.isfinite(r[j])} for j,k in [(1,'NN'),(2,'BRUT'),(3,'ERA5')]}
+    ref0=np.loadtxt(src/'dates_reference.csv',delimiter=',',skiprows=1)
+    obs={k:{int(r[0]):r[j] for r in ref0} for j,k in [(1,'NN'),(2,'BRUT'),(3,'ERA5')]}
     with TemporaryDirectory() as tmp,ZipFile(src/'onset_brut.zip') as raw,ZipFile(src/'indices_finals.zip') as z:
         for m,p in [('CHIRPS','eval'),('ERA5','eval')]+[(m,p) for m in models for p in periods]:
             path='indices_finals/'+(m.lower()+'_std.nc' if m not in models else m+'_'+p+'_indices.nc')
@@ -72,12 +66,11 @@ def main(out):
             assert set(ref)<=set(year)
             n=0
             for yr,ar in sorted(ref.items()):
-                d,q=from_may(x,year,doy,cal,yr)
-                # One value per day from 1 May to 30 September (ERA5: 29 or 30 September).
-                assert len(q) in ([152,153] if m=='ERA5' else [153]) and d[0] in [121,122] and d[-1]==d[0]+len(q)-1,(m,p,yr,d)
+                use=year==yr;d=doy[use];q=x['pr_index'][use]
+                assert len(q)==153 and d[0] in [121,122] and d[-1]==d[0]+152,(m,p,yr,d)
                 w=rules(d,q)
                 # The dates read by the learning chain are those of the rule of the article.
-                if m in models+['ERA5']:assert w['day_mean4']==ar,(m,p,yr)
+                if m in models:assert w['day_mean4']==ar,(m,p,yr)
                 if m=='CHIRPS':assert w['day_mean4']==obs['NN'][yr],yr
                 dates.append(dict(model=m,period=p,year=yr,**w));n+=1
             print(m,p,n,flush=True)
