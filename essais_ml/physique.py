@@ -2,7 +2,7 @@
 """Circulation, indice pluviométrique, domaine de transfert et réponse linéaire."""
 from validation import (np,pd,Path,ROOT,YEARS,P,MODELS,FEATURES,load_all,years_for,StandardScaler,
                         Ridge,argparse,ZipFile,TemporaryDirectory)
-from controle_pluie import file_data,yds
+from controle_pluie import file_data,yds,from_may
 from alternatives import season
 from scipy.stats import wasserstein_distance
 from datetime import datetime
@@ -42,12 +42,13 @@ def main(out):
             fn='indices_finals/'+(m.lower()+'_std.nc' if m not in MODELS else m+'_'+p+'_indices.nc')
             x,atts,g=file_data(ar,fn,Path(tmp))
             year,doy,cal=yds(x,atts)
-            a=np.stack([x['pr_index'][year==yr] for yr in years_for(p)])
-            assert a.shape==(len(d),153)
             d=d.sort_values('year')
+            a=[from_may(x,year,doy,cal,yr)[1] for yr in d.year]
+            n=min(map(len,a));a=np.stack([v[:n] for v in a])
+            assert a.shape==((16,152) if m=='ERA5' else (len(years_for(p)),153))
             if m in MODELS:np.testing.assert_equal(raw[m,p],d.day_mean4.to_numpy())
             wet.append([m,p,len(a),a.mean(),a.std(),a[:,:5].mean(),(a[:,0]>0).sum(),a[:,:31].mean(),a[:,31:61].mean(),a[:,61:92].mean()])
-            for i in range(153):cycle.append((m,p,i+1,a[:,i].mean(),(a[:,i]>0).mean()))
+            for i in range(n):cycle.append((m,p,i+1,a[:,i].mean(),(a[:,i]>0).mean()))
             # Calendar-aligned date, relative to 1 May assigned day 121 in all years.
             norm=d.day_mean4-d.first_available+121
             for key,datum in [('mean4',d.day_mean4),('calendar',norm),('fourpos',d.day_all4),

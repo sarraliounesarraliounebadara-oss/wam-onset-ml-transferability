@@ -3,7 +3,7 @@
 des arbres avec les mêmes conventions que pour le MLP. Dates RAW et seuil."""
 from bilan import ROOT,Path,YEARS,P,MODELS,FEATURES,load_all,years_for,estimators,explain,np,pd,argparse,IDS
 from alternatives import season
-from controle_pluie import file_data,yds,rules
+from controle_pluie import file_data,yds,rules,from_may
 from validation import ZipFile,TemporaryDirectory
 
 def main(out):
@@ -54,7 +54,8 @@ def main(out):
             path='indices_finals/'+(m.lower()+'_std.nc' if m not in MODELS else m+'_'+p+'_indices.nc')
             x,aa,g=file_data(ar,path,Path(tmp));year,doy,cal=yds(x,aa)
             for yr in years_for(p):
-                d=doy[year==yr];ii=x['pr_index'][year==yr]
+                if m=='ERA5' and yr not in year:continue
+                d,ii=from_may(x,year,doy,cal,yr)
                 onset=rules(d,ii)['day_mean4']
                 later=rules(d[31:],ii[31:])['day_mean4']
                 sensitivity.append((m,p,yr,onset,later,later-onset))

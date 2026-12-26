@@ -28,7 +28,7 @@ Included:
 - the result tables, in CSV format (`essais_ml/resultats/`);
 - the daily box means from which the indices, the rainfall contrast and the onset dates of the four regional models are computed (`calcul_final/moyennes_zones/`);
 - the daily indices of the four regional models for the six experiments (`essais_ml/donnees/tables.zip`) and the April–June means of the indices (`essais_ml/annual_predictors_AMJ.csv`);
-- the standardised rainfall contrast of CHIRPS, ERA5 and the four regional models (`essais_ml/donnees/indices_finals.zip`), the rainfall-based onset dates of the models (`essais_ml/donnees/onset_brut.zip`) and the reference dates (`essais_ml/donnees/dates_reference.csv`);
+- the standardised rainfall contrast of CHIRPS (1989–2005), ERA5 (1988–2004) and the four regional models (`essais_ml/donnees/indices_finals.zip`), the rainfall-based onset dates of the models (`essais_ml/donnees/onset_brut.zip`) and the reference dates (`essais_ml/donnees/dates_reference.csv`);
 - the ERA5 indices (`calcul_final/era5/`).
 
 Not included, because they belong to their providers:
@@ -133,7 +133,7 @@ Scripts that need only the repository can be run directly, for example `python3 
 - `Target=NN` is the CHIRPS reference series of onset dates (the rule of the article). `BRUT` is a second series that differs by one day in 1998 and in 1999. Both are in `donnees/dates_reference.csv`. `controle_pluie.py` recomputes the dates from the rainfall contrast and checks that they match.
 - `MLP_previous` is the estimator called Initial MLP in the article.
 - `Model` is one of the four regional models or `ENSEMBLE`, the arithmetic mean of the four.
-- Periods `eval` and `hist` cover 1989–2005. The codes `2050` and `2100` stand for 2036–2065 and 2071–2100.
+- Periods `eval` and `hist` cover 1989–2005 (ERA5 rainfall: 1989–2004). The codes `2050` and `2100` stand for 2036–2065 and 2071–2100.
 - In the tables, `WAM_u`, `WAM_v`, `Shear` and `GradT` are the indices called U, V, S and Gₜ in the article.
 - A change is the mean of the future period minus the mean of the historical run of the same simulation and method. A positive value is a later onset.
 
