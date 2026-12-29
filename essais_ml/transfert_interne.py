@@ -61,7 +61,7 @@ def check(out):
         assert j==len(preds)
         for p in P:
             yr=years_for(p);obs=y[p];est=hat[p];benchmark=ref[p]
-            # May 1 to September 27 inclusive (the last 4-day window starts on day 150).
+            # 1 May to 27 September inclusive (the last window of four running pentads starts on day 150).
             bounded=np.clip(est,first[p],first[p]+149)
             for i,a in enumerate(yr):
                 annual.append([m,p,int(a),*x[p][i],obs[i],est[i],benchmark[i],first[p][i],bounded[i]])

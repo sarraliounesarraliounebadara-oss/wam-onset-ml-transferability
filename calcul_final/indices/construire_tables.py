@@ -81,7 +81,8 @@ def circulation(q):
 
 
 def rainfall(q, parameters=None):
-    """Standardised rainfall contrast from 1 May to 30 September, and the parameters of the two bands."""
+    """Standardised rainfall contrast from 1 May to 30 September, and the parameters of the two bands.
+    Band-mean rainfall is averaged with a five-day running mean before standardisation."""
     season = months(q, 5, 9)
     band = {b: run5(q['pr_' + b].to_numpy()) for b in ('sahel', 'guinee')}
     if parameters is None:
@@ -91,7 +92,8 @@ def rainfall(q, parameters=None):
 
 
 def onset(contrast, model):
-    """Onset date of each season (day of year)."""
+    """Onset date of each season (day of year): the first day from 1 May with a positive contrast and a positive mean
+    over four successive running pentads (the contrast on that day and on the next three)."""
     doy, year = day_of_year(contrast.date, model), contrast.date.str[:4].astype(int).to_numpy()
     dates = {}
     for y in np.unique(year):

@@ -10,3 +10,6 @@ Copyright (c) 2026 Alioune Badara Sarr, Ibourahima Kebe, Benjamin Sultan and Moc
 
 These files are derived from CORDEX-Africa simulations, ERA5 and CHIRPS. The original data remain subject to the terms
 of their providers and are not redistributed here.
+
+The study-area map (`essais_ml/donnees/carte_relief.csv` and `essais_ml/donnees/carte_traits.csv`) uses the half-degree topography
+distributed with the Climate Data Operators and the 1:50m coastlines and borders of Natural Earth.

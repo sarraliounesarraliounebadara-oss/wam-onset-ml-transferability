@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests de robustesse fixés à l'avance (plan du 23 décembre 2026, avant tout calcul).
-A. Deux cibles (règle de l'article ; quatre pentades positives) x deux fenêtres de prédicteurs (avril-juin ; avril-mai).
+A. Deux cibles (règle de l'article ; quatre pentades séparées, chacune de moyenne positive) x deux fenêtres de prédicteurs (avril-juin ; avril-mai).
 B. Validation par blocs contigus (1989-1994, 1995-2000, 2001-2005) pour la configuration principale.
 Même protocole que la chaîne : lots de imbrique.py, sélection interne de bilan.select, méthodes de alternatives.estimators.
 Critère unique : erreur absolue moyenne de l'ensemble contre celle de la climatologie de la même cible."""

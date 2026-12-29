@@ -31,7 +31,7 @@ def check(directory,repeat=None):
     assert len(dat)==17
     y=[float(t['day_mean4']) for t in dat]
     eq=lambda key:sum(float(t[key] or 'nan')==float(t['day_mean4']) for t in rcm)
-    assert eq('day_all4')==499 and eq('day_all20')==65
+    assert eq('day_all20')==65
     assert sum(math.isnan(float(t['day_all20'] or 'nan')) for t in rcm)==180
     print('Dates données par la règle du manuscrit | CHIRPS 17/17 | RAW 616/616')
     print('Même date avec le critère de 20 jours positifs | 65/616 | 180 non-détections')

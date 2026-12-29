@@ -29,7 +29,8 @@ Included:
 - the daily box means from which the indices, the rainfall contrast and the onset dates of the four regional models are computed (`calcul_final/moyennes_zones/`);
 - the daily indices of the four regional models for the six experiments (`essais_ml/donnees/tables.zip`) and the April–June means of the indices (`essais_ml/annual_predictors_AMJ.csv`);
 - the standardised rainfall contrast of CHIRPS, ERA5 and the four regional models (`essais_ml/donnees/indices_finals.zip`), the rainfall-based onset dates of the models (`essais_ml/donnees/onset_brut.zip`) and the reference dates (`essais_ml/donnees/dates_reference.csv`);
-- the ERA5 indices (`calcul_final/era5/`).
+- the ERA5 indices (`calcul_final/era5/`);
+- the elevation and the coastlines and borders of the study-area map (`essais_ml/donnees/carte_relief.csv`, from the half-degree topography distributed with CDO, and `essais_ml/donnees/carte_traits.csv`, from Natural Earth 1:50m). `essais_ml/carte.py` draws Figure 2 from them.
 
 Not included, because they belong to their providers:
 
@@ -128,6 +129,14 @@ TOLERANT=1 USE_CHECKPOINTS=1 WORKERS=2 bash reproduire.sh reprise
 
 Scripts that need only the repository can be run directly, for example `python3 calcul_final/tableaux_et_tests/tableau_S12.py`. They write their table in the current folder.
 
+## Onset index and onset date
+
+The onset index (`pr_index`, the rainfall contrast of the article) is the difference between the standardised rainfall indices of the Sahelian band (7.5°–20°N) and the Guinean band (0°–7.5°N), between 10°W and 10°E (Fontaine and Louvet, 2006; Diallo et al., 2014). Band-mean rainfall is averaged with a five-day running mean before standardisation, so each daily value of the index is a pentad mean. The mean and standard deviation of each band are taken over 1 May–30 September 1989–2005. The future periods use the values of the historical run.
+
+The onset date of the article is the first day t, from 1 May, with a positive index and a positive mean over four successive running pentads, I(t) to I(t + 3). In `source_dates.csv` it is the column `day_mean4`. It is also the series `NN` of `donnees/dates_reference.csv` for CHIRPS and the method `RAW` for the regional models.
+
+`source_dates.csv` also gives `first_pos`, the first day with a positive index, and the dates of the two longer criteria of Table S1: `day_all20` (20 positive days) and `day_fourpentads` (four non-overlapping pentads, each with a positive mean). A season in which a criterion finds no day has no date. `days_diff` is `day_all20` minus `day_mean4`, `first_available` is the day of year of 1 May and `positive_at_start` flags a positive index on 1 May. In `criteria.csv` and `rules_pooled.csv` the rules are called `mean4`, `twentypos` and `fourpentads`, and `calendar` is the rule of the article with 1 May counted as day 121 in every year.
+
 ## Reading the result tables
 
 - `Target=NN` is the CHIRPS reference series of onset dates (the rule of the article). `BRUT` is a second series that differs by one day in 1998 and in 1999. Both are in `donnees/dates_reference.csv`. `controle_pluie.py` recomputes the dates from the rainfall contrast and checks that they match.
@@ -139,12 +148,13 @@ Scripts that need only the repository can be run directly, for example `python3 
 
 | File | Use in the article |
 |---|---|
-| `metrics.csv`, `predictions.csv` | Scores and annual series of the withheld years (Table 3, Figure 5, Tables S3–S5) |
-| `historical.csv`, `changes.csv`, `omit_model.csv`, `omit_year.csv` | Historical statistics, future changes and their sensitivity (Figure 7, Tables S8a, S8b, S9a and S9b) |
+| `metrics.csv`, `predictions.csv` | Scores and annual series of the withheld years (Table 3, Figure 6, Tables S3–S5) |
+| `historical.csv`, `changes.csv`, `omit_model.csv`, `omit_year.csv` | Historical statistics, future changes and their sensitivity (Figure 8, Tables 4, S8a, S8b, S9a and S9b) |
+| `source_dates.csv` | Onset date of every season, for the rule of the article and the two longer criteria (Figure 5, Table S1) |
 | `criteria.csv`, `rules_pooled.csv`, `start_summary.csv`, `start_date.csv` | Other onset criteria and search starting in June (Table S1) |
-| `agreement.csv`, `matrix.csv`, `onset_corr.csv`, `internal_associations.csv` | Figures 2 and 3, Figure S1 and Table S6 |
-| `exposure_summary.csv`, `circulation.csv` | Indices outside the training range and circulation shifts (Tables S7 and S8c) |
-| `shap.csv`, `shap_audit.csv`, `trees_shap.csv`, `ridge_terms.csv` | Contributions (Figures 6 and 8, Figures S3 and S4, Table S10) |
+| `agreement.csv`, `matrix.csv`, `onset_corr.csv`, `internal_associations.csv` | Figures 3 and 4, Figure S1 and Table S6 |
+| `exposure_summary.csv`, `circulation.csv` | Indices outside the training range and circulation shifts (Tables 4, S7 and S8c) |
+| `shap.csv`, `shap_audit.csv`, `trees_shap.csv`, `ridge_terms.csv` | Contributions (Table 4, Figures 7 and 9, Figures S3 and S4, Table S10) |
 | `offset_transfer.csv` | Transfer of the mean correction (Table S9c) |
 | `internal_test.csv`, `internal_fit.csv` | Test on each model's own rainfall dates (Table S11) |
 | `tableau_S12.csv` to `tableau_S15.csv`, `tableau_S15b.csv`, `tableau_S6b_moyenne.csv` | Tables S12 to S15b and last column of Table S6b |
