@@ -105,7 +105,7 @@ WORKERS=2 bash reproduire.sh recalcul
 
 The results are written in the folder given as argument. The chain starts from the daily index tables of `donnees/tables.zip`. It does not read the CORDEX-Africa output or the box means.
 
-`ridge_penalite.py --out <folder>` writes Table S15a. `ridge_sensibilite.py --out <folder>` writes Table S15b.
+`ridge_penalite.py --out <folder>` writes Table S15a. `ridge_sensibilite.py --out <folder>` writes Table S15b. `poids_reseaux.py --out <folder>` refits the four transfer networks and writes `poids_reseaux.csv`. It needs `full.csv` and `historical.csv` in the same folder.
 
 Numerical reproducibility. On the test machine, the chain started from a copy of this repository returned 47 of its 54 CSV files byte for byte. The other seven differ in a few values (at most 0.34 day), all from network fits that are poorly conditioned and depend on the linear-algebra library. On such a machine `bilan.py` and `controle_final.py` stop at their check at 1e-8 day. `TOLERANT=1` reports the differences and continues:
 
@@ -156,6 +156,7 @@ The onset date of the article is the first day t, from 1 May, with a positive in
 | `exposure_summary.csv`, `circulation.csv` | Indices outside the training range and circulation shifts (Tables 4, S7 and S8c) |
 | `shap.csv`, `shap_audit.csv`, `trees_shap.csv`, `ridge_terms.csv` | Contributions (Table 4, Figures 7 and 9, Figures S3 and S4, Table S10) |
 | `offset_transfer.csv` | Transfer of the mean correction (Table S9c) |
+| `poids_reseaux.csv` | Largest weight of each refitted network, and input and output of the tanh unit of RACMO22T (Section 3.4) |
 | `internal_test.csv`, `internal_fit.csv` | Test on each model's own rainfall dates (Table S11) |
 | `tableau_S12.csv` to `tableau_S15.csv`, `tableau_S15b.csv`, `tableau_S6b_moyenne.csv` | Tables S12 to S15b and last column of Table S6b |
 
