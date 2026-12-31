@@ -98,7 +98,7 @@ k1=box(1.32,yk,1.42,hb,'Seven indices','April–June means',kind='circ',tfs=7.5,
 k2=box(2.92,yk,1.52,hb,'Fitted estimators','circulation-based date',kind='circ',tfs=7.5,bfs=6.9)
 dd=box(4.62,yk,0.88,yr+hb-yk,'ΔDOY','future minus\nown HIST\nmean\n(Fig. 8)',kind='q',bfs=6.9)
 q3=box(5.64,1.09,0.8,0.7,'Q3','Same sign and\nsimilar\nmagnitude?',kind='q',bfs=6.8)
-q2=box(1.32,0.16,1.42,0.5,'Q2','Within EVAL ranges?\n(Table S7)',kind='q',bfs=6.8)
+q2=box(1.32,0.16,1.42,0.5,'Q2','Within EVAL ranges?\n(Table S7a)',kind='q',bfs=6.8)
 sh=box(2.92,0.16,1.52,0.5,'SHAP','contributions\n(Fig. 9)',kind='circ',ls=(0,(3,2)),tfs=7.5,bfs=6.8)
 ry=yr+hb/2;ky=yk+hb/2
 arrow((g['x']+g['w'],ry),(r1['x'],ry),color=rust);arrow((g['x']+g['w'],ky),(k1['x'],ky),color=purple)
