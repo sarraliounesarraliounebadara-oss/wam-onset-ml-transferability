@@ -131,11 +131,11 @@ Scripts that need only the repository can be run directly, for example `python3 
 
 ## Onset index and onset date
 
-The onset index (`pr_index`, the rainfall contrast of the article) is the difference between the standardised rainfall indices of the Sahelian band (7.5°–20°N) and the Guinean band (0°–7.5°N), between 10°W and 10°E (Fontaine and Louvet, 2006; Diallo et al., 2014). Band-mean rainfall is averaged with a five-day running mean before standardisation, so each daily value of the index is a pentad mean. The mean and standard deviation of each band are taken over 1 May–30 September 1989–2005. The future periods use the values of the historical run.
+The onset index (`pr_index`, the rainfall contrast of the article) is the difference between the standardised rainfall indices of the Sahelian band (7.5°–20°N) and the Guinean band (0°–7.5°N), between 10°W and 10°E (Sijikumar et al., 2006; Fontaine and Louvet, 2006; Diallo et al., 2014). Band-mean rainfall is averaged with a five-day running mean before standardisation, so each daily value of the index is a pentad mean. The mean and standard deviation of each band are taken over 1 May–30 September 1989–2005. The future periods use the values of the historical run.
 
 The regional onset is defined as the first day, starting from 1 May, on which the difference between the standardised Sahelian and Guinean rainfall indices is positive and remains positive on average over four consecutive running pentads, I(t) to I(t + 3). In `source_dates.csv` it is the column `day_mean4`. It is also the series `NN` of `donnees/dates_reference.csv` for CHIRPS and the method `RAW` for the regional models.
 
-`source_dates.csv` also gives `first_pos`, the first day with a positive index, and `day_all20`, the first of 20 positive days (the persistence of Fontaine and Louvet, 2006, applied without their filter, Table S1). A season with no such day has no date in that column. `days_diff` is `day_all20` minus `day_mean4`, `first_available` is the day of year of 1 May and `positive_at_start` flags a positive index on 1 May. In `criteria.csv` and `rules_pooled.csv`, `mean4` is the definition of the article, `calendar` the same dates with 1 May counted as day 121 in every year, and `twentypos` the 20 positive days.
+`source_dates.csv` also gives `first_available`, the day of year of 1 May, and `positive_at_start`, which flags a positive index on 1 May. In `criteria.csv` and `rules_pooled.csv`, `mean4` is the definition of the article and `calendar` the same dates with 1 May counted as day 121 in every year.
 
 ## Reading the result tables
 

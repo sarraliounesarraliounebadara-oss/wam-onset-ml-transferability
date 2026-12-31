@@ -30,11 +30,8 @@ def check(directory,repeat=None):
     dat=sorted(select(s,model='CHIRPS'),key=lambda a:int(a['year']))
     assert len(dat)==17
     y=[float(t['day_mean4']) for t in dat]
-    eq=lambda key:sum(float(t[key] or 'nan')==float(t['day_mean4']) for t in rcm)
-    assert eq('day_all20')==65
-    assert sum(math.isnan(float(t['day_all20'] or 'nan')) for t in rcm)==180
+    assert all(math.isfinite(float(t['day_mean4'])) for t in rcm+dat)
     print('Dates données par la règle du manuscrit | CHIRPS 17/17 | RAW 616/616')
-    print('Même date avec le critère de 20 jours positifs | 65/616 | 180 non-détections')
     sel=select(read('selection'),Target='NN',Limit=2000)
     assert len(sel)==68 and all(int(t['Warnings'])==0 for t in sel)
     chk=select(read('check_sklearn'),Target='NN')
