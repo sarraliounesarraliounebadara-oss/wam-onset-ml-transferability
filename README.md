@@ -14,7 +14,7 @@ The study asks whether a statistical relationship between April–June circulati
 | `essais_ml/resultats/` | All result tables of the article and of its Supporting Information (CSV), and the figures as drawn by the chain |
 | `calcul_final/indices/` | Scripts that compute the daily circulation indices, the rainfall contrast and the onset dates from CORDEX-Africa output, and the ERA5 indices |
 | `calcul_final/moyennes_zones/` | Daily box means of the four regional models, 16 CSV files |
-| `calcul_final/tableaux_et_tests/` | Scripts of Tables S6b, S12, S13 and S14 |
+| `calcul_final/tableaux_et_tests/` | Scripts of Tables S6b, S12a–S12c, S13 and S14 |
 | `calcul_final/era5/` | ERA5 indices (CSV) |
 | `calcul_final/chemins.py` | The only file that contains paths |
 | `figures/` | Figures numbered as in the article |
@@ -123,11 +123,17 @@ TOLERANT=1 USE_CHECKPOINTS=1 WORKERS=2 bash reproduire.sh reprise
 | `indices/era5_comparable.py` | ERA5 indices with the levels, weights, grid and boxes used for the models | ERA5 monthly means |
 | `indices/aew_era5.py` | ERA5 wave-activity index | ERA5 six-hourly meridional wind |
 | `tableaux_et_tests/moyenne_S6b.py` | Last column of Table S6b | Repository only |
-| `tableaux_et_tests/tableau_S12.py` | Table S12 | Repository only |
+| `tableaux_et_tests/tableau_S12.py` | Tables S12a–S12c | Repository only |
 | `tableaux_et_tests/s13_definitif.py`, `aew_niveaux.py` | Table S13 | ERA5 fields |
 | `tableaux_et_tests/perm500.py`, `perm500_bilan.py` | Table S14 | Repository only |
 
-Scripts that need only the repository can be run directly, for example `python3 calcul_final/tableaux_et_tests/tableau_S12.py`. They write their table in the current folder.
+Scripts that need only the repository can be run directly, for example `python3 calcul_final/tableaux_et_tests/tableau_S12.py`, which writes its table in the current folder. Two of them take arguments. `moyenne_S6b.py` needs the path of `essais_ml` and writes `tableau_S6b_moyenne.csv` in its `resultats/` folder. `perm500.py` needs a seed, a number of permutations and the name of the output file:
+
+```bash
+python3 calcul_final/tableaux_et_tests/moyenne_S6b.py essais_ml
+python3 calcul_final/tableaux_et_tests/perm500.py 101 250 permutations_500_serie_a.csv
+python3 calcul_final/tableaux_et_tests/perm500.py 202 250 permutations_500_serie_b.csv
+```
 
 ## Onset index and onset date
 
@@ -148,18 +154,18 @@ The regional onset is defined as the first day, starting from 1 May, on which th
 
 | File | Use in the article |
 |---|---|
-| `metrics.csv`, `predictions.csv` | Scores and annual series of the withheld years (Table 3, Figure 6, Tables S3–S5) |
+| `metrics.csv`, `predictions.csv` | Scores and annual series of the withheld years (Table 3, Figures 5 and 6, Tables S3a–S5b and S8e) |
 | `historical.csv`, `changes.csv`, `omit_model.csv`, `omit_year.csv` | Historical statistics, future changes and their sensitivity (Figure 8, Tables 4, S8a, S8b, S9a and S9b) |
-| `source_dates.csv` | Onset date of every season (Figure 5, Table S1) |
+| `source_dates.csv` | Onset date of every season (Figure 5, Tables S1, S4c, S8d and S8e) |
 | `criteria.csv`, `rules_pooled.csv` | Number of dated seasons and mean dates (Table S1) |
-| `agreement.csv`, `matrix.csv`, `onset_corr.csv`, `internal_associations.csv` | Figures 3 and 4, Figure S1 and Table S6 |
-| `exposure_summary.csv`, `circulation.csv` | Indices outside the training range and circulation shifts (Tables 4, S7 and S8c) |
-| `shap.csv`, `shap_audit.csv`, `trees_shap.csv`, `ridge_terms.csv` | Contributions (Table 4, Figures 7 and 9, Figures S3 and S4, Table S10) |
+| `agreement.csv`, `matrix.csv`, `onset_corr.csv`, `internal_associations.csv` | Figures 3 and 4, Figure S1 and Tables S6a–S6d |
+| `exposure_summary.csv`, `circulation.csv` | Indices outside the training range and circulation shifts (Tables 4, S7a, S7b and S8c) |
+| `shap.csv`, `shap_audit.csv`, `trees_shap.csv`, `ridge_terms.csv` | Contributions (Table 4, Figures 7 and 9, Figures S3 and S4, Tables S10a–S10c) |
 | `offset_transfer.csv` | Transfer of the mean correction (Table S9c) |
 | `poids_reseaux.csv` | Largest weight of each refitted network, and input and output of the tanh unit of RACMO22T (Section 3.4) |
-| `internal_test.csv`, `internal_fit.csv` | Test on each model's own rainfall dates (Table S11) |
+| `internal_test.csv`, `internal_fit.csv` | Test on each model's own rainfall dates (Tables S11a and S11b) |
 | `sensibilite/` | Predictions and scores of the two sensitivity tests (Section S12) |
-| `tableau_S12.csv` to `tableau_S15.csv`, `tableau_S15b.csv`, `tableau_S6b_moyenne.csv` | Tables S12 to S15b and last column of Table S6b |
+| `tableau_S12.csv` to `tableau_S15.csv`, `tableau_S15b.csv`, `tableau_S6b_moyenne.csv` | Tables S12a to S15b and last column of Table S6b |
 
 ## Licence
 
