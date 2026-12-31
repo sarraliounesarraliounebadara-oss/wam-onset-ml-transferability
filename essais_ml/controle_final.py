@@ -75,11 +75,10 @@ def check(directory,repeat=None):
     exp=read('exposure_summary')
     assert [int(get(exp,Model='POOLED',Period=p)['N3'])for p in ['eval','hist']]==[4,41]
     print('Saisons avec au moins trois indices hors plage | EVAL 4/68 | HIST 41/68')
-    for init in ('May','June'):
-        z=get(read('offset_window'),Model='ENSEMBLE',Start=init)
-        close(z['BiasHist'],float(z['RawHist'])-float(z['RawEval']))
-        close(z['BiasHist'],float(z['AdjustedHist'])-float(z['CHIRPS']))
-        print('Fenêtre |',init,'| décalage %+.6f | biais HIST %+.6f'%(float(z['EvalOffset']),float(z['BiasHist'])))
+    z=get(read('offset_transfer'),Model='ENSEMBLE')
+    close(z['BiasHist'],float(z['RawHist'])-float(z['RawEval']))
+    close(z['BiasHist'],float(z['AdjustedHist'])-mean(y))
+    print('Correction constante | décalage %+.6f | biais HIST %+.6f'%(float(z['EvalOffset']),float(z['BiasHist'])))
     paired=read('paired_methods')
     positifs=[(m,p) for p in scenario for m in ms if float(get(paired,Model=m,Period=p)['Ridge'])>0]
     assert len(positifs)==3 and all(m=='CANRCM4' for m,p in positifs)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Onset dates of the standardised rainfall contrast: rule of the article and longer criteria.
+"""Onset dates of the standardised rainfall contrast.
 The contrast is built from five-day running means of rainfall, so each daily value is a pentad mean.
-day_mean4: rule of the article, the first day from 1 May with a positive contrast and a positive mean over
-four successive running pentads (the contrast on that day and on the next three).
-day_all20: first day that opens 20 positive days. day_fourpentads: first day that opens four
-non-overlapping pentads, each with a positive mean. A season with no such day has no date.
+day_mean4: definition of the article, the first day, starting from 1 May, on which the contrast is positive and
+remains positive on average over four consecutive running pentads (the contrast on that day and on the next three).
+day_all20: first day that opens 20 positive days, the persistence of Fontaine and Louvet (2006), applied without
+their filter (Table S1). A season with no such day has no date.
 Use Python stdlib plus numpy and libnetcdf, no interpolation or date imputation.
 """
 import os
@@ -50,7 +50,6 @@ def rules(d,v):
     first20=first(d,crit)
     a=first(d,pos)
     return dict(first_pos=first(d,v>0),day_mean4=a,day_all20=first20,
-        day_fourpentads=first(d,(run.reshape(-1,4,5).mean(-1)>0).all(1)),
         days_diff=first20-a,first_available=int(d[0]),positive_at_start=int(v[0]>0))
 def file_data(arc,filename,folder):
     f=folder/'weather.nc'

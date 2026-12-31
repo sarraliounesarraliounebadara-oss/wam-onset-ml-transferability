@@ -92,8 +92,8 @@ def rainfall(q, parameters=None):
 
 
 def onset(contrast, model):
-    """Onset date of each season (day of year): the first day from 1 May with a positive contrast and a positive mean
-    over four successive running pentads (the contrast on that day and on the next three)."""
+    """Onset date of each season (day of year): the first day, starting from 1 May, on which the contrast is positive and
+    remains positive on average over four consecutive running pentads (the contrast on that day and on the next three)."""
     doy, year = day_of_year(contrast.date, model), contrast.date.str[:4].astype(int).to_numpy()
     dates = {}
     for y in np.unique(year):

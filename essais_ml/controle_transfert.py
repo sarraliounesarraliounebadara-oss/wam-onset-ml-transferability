@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Extrapolation relative aux minima et maxima EVAL. Décomposition exacte
-des arbres avec les mêmes conventions que pour le MLP. Dates RAW et seuil."""
+des arbres avec les mêmes conventions que pour le MLP."""
 from bilan import ROOT,Path,YEARS,P,MODELS,FEATURES,load_all,years_for,estimators,explain,np,pd,argparse,IDS
 from alternatives import season
-from controle_pluie import file_data,yds,rules
-from validation import ZipFile,TemporaryDirectory
 
 def main(out):
     def save(name,rows,cols):
@@ -15,7 +13,7 @@ def main(out):
     a=pd.read_csv(ROOT/'annual_predictors_AMJ.csv')
     old=pd.read_csv(out/'alternatives_seasons.csv')
     old=old[(old.Method=='ExtraTrees')&(old.Mode=='annual')&(old.Target=='NN')&(old.Model!='ENSEMBLE')]
-    attr=[];exposure=[];sensitivity=[]
+    attr=[];exposure=[]
     for m in MODELS:
         x=a[a.Dataset==m].sort_values('Year')[FEATURES].to_numpy()
         for p in P:
@@ -47,22 +45,6 @@ def main(out):
     check=q.merge(old,on=['Model','Period','Year'],validate='one_to_one')
     assert len(check)==616
     np.testing.assert_allclose(check.Estimate,check.Prediction,atol=1.e-9,rtol=0.)
-    # Move the first eligible day to 1 June to quantify the influence of the
-    # search window only. This exploratory perturbation is not used to fit ML.
-    with TemporaryDirectory() as tmp,ZipFile(src/'indices_finals.zip') as ar:
-        for m,p in [('CHIRPS','eval'),('ERA5','eval')]+[(m,p) for m in MODELS for p in P]:
-            path='indices_finals/'+(m.lower()+'_std.nc' if m not in MODELS else m+'_'+p+'_indices.nc')
-            x,aa,g=file_data(ar,path,Path(tmp));year,doy,cal=yds(x,aa)
-            for yr in years_for(p):
-                d=doy[year==yr];ii=x['pr_index'][year==yr]
-                onset=rules(d,ii)['day_mean4']
-                later=rules(d[31:],ii[31:])['day_mean4']
-                sensitivity.append((m,p,yr,onset,later,later-onset))
-    v=save('start_date',sensitivity,'Model Period Year May June Change')
-    r=v[v.Model.isin(MODELS)].groupby('Period').agg(N=('May','size'),ValidJune=('June','count'),May=('May','mean'),June=('June','mean'))
-    for k in ['May','June']:r['delta_'+k]=r[k]-r.at['hist',k]
-    r.to_csv(out/'start_summary.csv')
-    print(r.round(3).to_string())
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('--out',type=Path,default=ROOT/'nouveau_calcul')
     main(a.parse_args().out)

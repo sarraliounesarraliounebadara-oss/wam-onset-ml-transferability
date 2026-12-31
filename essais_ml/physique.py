@@ -51,7 +51,7 @@ def main(out):
             # Calendar-aligned date, relative to 1 May assigned day 121 in all years.
             norm=d.day_mean4-d.first_available+121
             for key,datum in [('mean4',d.day_mean4),('calendar',norm),
-                ('twentypos',d.day_all20),('fourpentads',d.day_fourpentads)]:
+                ('twentypos',d.day_all20)]:
                 hist.append((m,p,key,len(d),datum.notna().sum(),datum.mean(),datum.std(),(datum<=125).sum(),
                      ((datum-(d.first_available if key!='calendar' else 121))<5).sum(),
                      (datum==(d.first_available if key!='calendar' else 121)).sum()))

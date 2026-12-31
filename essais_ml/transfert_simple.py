@@ -55,30 +55,6 @@ def main(path):
             def r(p):
                 return next(z for z in idx if z['Model']==m and z['Period']==p and z['Predictor']==feat)
             coupling.append([m,feat,r('eval')['r_CHIRPS'],r('eval')['r_RAW'],r('hist')['r_RAW']])
-    # The onset rule is applied symmetrically in both experiments and CHIRPS.
-    # This sensitivity recomputes only the fixed offset, without neural refitting.
-    date_tests=read('start_date')
-    checkrows=[]
-    for rule in ['May','June']:
-        target=[float(z[rule]) for z in date_tests if z['Model']=='CHIRPS' and z['Period']=='eval']
-        assert len(target)==17 and all(map(math.isfinite,target))
-        for m in MODELS+['ENSEMBLE']:
-            group=[m] if m!='ENSEMBLE' else MODELS
-            def values(p):
-                v=[float(z[rule]) for z in date_tests if z['Model'] in group and z['Period']==p]
-                assert len(v)==len(group)*17 and all(map(math.isfinite,v))
-                return v
-            te=values('eval');th=values('hist')
-            c=st.mean(target)-st.mean(te)
-            h=st.mean([v+c for v in th])
-            residual=h-st.mean(target)
-            close(residual,st.mean(th)-st.mean(te))
-            if rule=='May':close(residual,next(z[5] for z in rows if z[0]==m))
-            if m=='ENSEMBLE':
-                d=next(z for z in read('start_summary') if z['Period']=='eval')
-                close(residual,-float(d['delta_'+rule]))
-            checkrows.append((m,rule,st.mean(target),st.mean(te),st.mean(th),c,h,residual))
-    save('offset_window','Model Start CHIRPS RawEval RawHist EvalOffset AdjustedHist BiasHist',checkrows)
     save('offset_transfer','Model RawEval RawHist EvalOffset AdjustedHist BiasHist SDHist HistCentredOffset',rows)
     save('offset_transfer_series','Model Period Year RAW EvalOffset Adjusted',details)
     save('paired_methods','Model Period RAW TransferredOffset Ridge MLP ExtraTrees RAW_minus_Ridge',diffs)
