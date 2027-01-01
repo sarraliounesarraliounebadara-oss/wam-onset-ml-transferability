@@ -1,4 +1,4 @@
-# Tableau S13 (valeurs definitives) : indices ERA5 aux vrais niveaux et indices reconstruits, AMJ 1989-2005.
+# Section S13 (valeurs definitives) : indices ERA5 aux vrais niveaux et indices reconstruits, AMJ 1989-2005.
 # Meme grille pour les deux versions (centres de maille AFR-44 a 0,44 degre, moyenne de boite non ponderee) et meme echantillonnage temporel :
 #   AEJ et Gt : moyennes mensuelles ERA5 (toutes heures) pour les deux versions ;
 #   AEW       : champs de 00 UTC pour les deux versions (v700 d'ERA5 ; v700 interpole = 3/7 v500 + 4/7 v850), lus dans calcul_final/era5/aew_s13.csv.

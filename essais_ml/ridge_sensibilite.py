@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tableau S15b : sensibilite de la regression ridge annuelle (alpha = 1) aux annees d'apprentissage.
+"""Tableau S9, dernier bloc (lignes Ridge) : sensibilite de la regression ridge annuelle (alpha = 1) aux annees d'apprentissage.
 Omitted : une annee EVAL retiree a la fois, la meme dans les quatre modeles. RAW : dates de pluie de chaque simulation.
 MAE : annees EVAL retirees une a une, contre les dates CHIRPS. MAE_training_mean : meme score pour la moyenne des
 16 autres dates. Les changements sont en jours, periode future moins HIST.

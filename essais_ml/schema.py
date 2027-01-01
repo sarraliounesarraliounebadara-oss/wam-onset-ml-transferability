@@ -93,7 +93,7 @@ band(0.06,2.5,'c','Transfer under GCM forcing without recalibration',
 yr,yk,hb=1.56,0.82,0.5
 g=box(0.22,yk,0.92,yr+hb-yk,'GCM','drives the\nsame RCMs',kind='eval',ec=ink,tc=ink)
 r1=box(1.32,yr,1.42,hb,'Simulated rainfall','Sahel–Guinea contrast',kind='rain',tfs=7.5,bfs=6.9)
-r2=box(2.92,yr,1.52,hb,'Rainfall-based date','RAW (Fig. 5) and constant\nEVAL offset (Table S9c)',kind='rain',tfs=7.5,bfs=6.7)
+r2=box(2.92,yr,1.52,hb,'Rainfall-based date','RAW (Fig. 5) and constant\nEVAL offset (Table S8a)',kind='rain',tfs=7.5,bfs=6.7)
 k1=box(1.32,yk,1.42,hb,'Seven indices','April–June means',kind='circ',tfs=7.5,bfs=6.9)
 k2=box(2.92,yk,1.52,hb,'Fitted estimators','circulation-based date',kind='circ',tfs=7.5,bfs=6.9)
 dd=box(4.62,yk,0.88,yr+hb-yk,'ΔDOY','future minus\nown HIST\nmean\n(Fig. 8)',kind='q',bfs=6.9)

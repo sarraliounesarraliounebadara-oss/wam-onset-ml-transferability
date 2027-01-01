@@ -1,4 +1,4 @@
-# Tableau S13 : indice AEW d'ERA5 avec le v700 interpole (3/7 v500 + 4/7 v850), a 00 UTC (h00) et en moyenne journaliere des quatre heures (h4),
+# Section S13 : indice AEW d'ERA5 avec le v700 interpole (3/7 v500 + 4/7 v850), a 00 UTC (h00) et en moyenne journaliere des quatre heures (h4),
 # meme grille (AFR-44), meme filtre 2-10 jours, meme ecart-type glissant 11 jours par maille, meme boite 5-15N 10W-10E.
 # Usage : python aew_niveaux.py fichiers .nc (vent meridien ERA5 toutes les six heures). Ecrit aew_reconstruit.csv dans le dossier courant.
 import importlib.util, numpy as np, netCDF4 as nc, pandas as pd
